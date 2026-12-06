@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <script>
+    if (window.location.hash.includes("access_token") || window.location.search.includes("code=")) {
+      const p = new URLSearchParams(window.location.search);
+      const expBase = p.get("exp") || "exp://cipcehq-anonymous-8081.exp.direct/--/auth/callback";
+      window.location.replace(expBase + window.location.hash + window.location.search);
+    }
+  </script>
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="LqdSbcZOirglr6mAi3td-YMueYxuS0M9jdLrBqB4KLo" />
